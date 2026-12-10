@@ -86,18 +86,33 @@ button:disabled{opacity:.45}
 #dock{position:fixed;z-index:1000;left:0;right:0;bottom:0;padding:0 calc(var(--sr) + 10px) calc(var(--sb) + 26px) calc(var(--sl) + 10px);display:flex;flex-direction:column;gap:10px;pointer-events:none}
 .tools{display:flex;justify-content:space-between;align-items:flex-end}
 .tools>*,.card{pointer-events:auto}
-.fabs{display:flex;flex-direction:column;gap:10px}
-.fab{width:52px;height:52px;border-radius:50%;background:var(--panel);color:var(--ink);box-shadow:var(--sh);display:grid;place-items:center}
+.fabs{display:flex;flex-direction:column;gap:8px}
+.fab{width:48px;height:48px;border-radius:50%;background:var(--panel);color:var(--ink);box-shadow:var(--sh);display:grid;place-items:center}
 .fab svg{width:26px;height:26px}
 .fab.on{background:var(--blue);color:#fff}
 #bMute.on{background:var(--red);color:#fff}
 #bNorth svg{width:30px;height:30px;transition:transform .3s}
+#vList{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
+#vList li{display:flex;align-items:center;gap:8px;font-size:15px}
+#vList li>span:nth-child(2){flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#vList li.done>span:nth-child(2){opacity:.5;text-decoration:line-through}
+.vn{width:24px;height:24px;border-radius:50%;background:var(--y);color:#111;font:600 14px/21px Kanit,sans-serif;text-align:center;flex:none;border:1.5px solid #111}
+.x.sm{width:40px;height:40px;font-size:24px}
+.btns2{display:flex;gap:4px;flex-wrap:wrap;margin:-6px -8px 6px}
+.btns2 button{min-height:44px;padding:0 8px;color:var(--blue);font-weight:600;font-size:15px;display:flex;align-items:center;gap:6px}
+.btns2 svg{width:20px;height:20px}
+body.night .btns2 button{color:#9cc0ff}
+.vmk{width:28px;height:28px;border-radius:50%;background:var(--y);border:2px solid #111;font:600 15px/24px Kanit,sans-serif;text-align:center;color:#111;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.vmk.done{background:#c9ced5}
+.plm{width:32px;height:32px;border-radius:50%;background:#fff;color:var(--blue);border:2px solid var(--blue);display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.4);cursor:pointer}
+.plm.home{background:var(--blue);color:#fff;border-color:#fff}
+.plm svg{width:18px;height:18px}
 #spd{width:74px;height:74px;border-radius:50%;background:var(--panel);box-shadow:var(--sh),inset 0 0 0 5px var(--red);display:grid;place-content:center;text-align:center;font-size:28px;line-height:1}
 #spd small{font:500 12px/1.2 "IBM Plex Sans Thai",sans-serif;color:var(--muted)}
 .card{background:var(--panel);border-radius:18px;box-shadow:var(--sh);padding:14px 16px;width:100%;max-width:560px;align-self:center}
 .card small{display:block;color:var(--muted);font-size:13px}
 #cName{display:block;font-size:18px;font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#cInfo{margin:4px 0 12px;font-size:15px}
+#cInfo{margin:6px 0 8px;font-size:15px}
 #cInfo .k{font-size:24px;margin-right:6px}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
 .btns button{min-height:48px;padding:0 16px;border-radius:12px;background:var(--line);font-weight:600;flex:1 1 auto}
@@ -133,6 +148,7 @@ body.night .pop a{color:#9cc0ff}
     <div class="fabs">
       <button class="fab" id="bMute" aria-label="ปิดเสียง"></button>
       <button class="fab" id="bFuel" aria-label="ปั๊มน้ำมันใกล้ฉัน"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M3 20h13M7.5 8h4M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg></button>
+      <button class="fab" id="bPlaces" aria-label="สถานที่ของฉัน"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></button>
       <button class="fab" id="bSet" aria-label="ตั้งค่า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg></button>
       <button class="fab" id="bNorth" aria-label="สลับแผนที่หมุนตามทิศรถ / ทิศเหนือขึ้น"><svg viewBox="0 0 30 30"><path d="M15 3 20 15H10z" fill="#E0362A"/><path d="M15 27 10 15h10z" fill="#9aa1aa"/><circle cx="15" cy="15" r="2" fill="#fff"/></svg></button>
       <button class="fab" id="bMe" aria-label="กลับไปที่ตำแหน่งของฉัน"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
@@ -140,7 +156,9 @@ body.night .pop a{color:#9cc0ff}
   </div>
   <div id="card" class="card" hidden>
     <div class="c-h"><div><small>ปลายทาง</small><b id="cName"></b></div><button id="bX" class="x" aria-label="ยกเลิกปลายทาง">×</button></div>
+    <ol id="vList" hidden></ol>
     <div id="cInfo"></div>
+    <div class="btns2"><button type="button" id="bVia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>เพิ่มจุดแวะ</button><button type="button" id="bSave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>บันทึกปลายทาง</button></div>
     <div class="btns"><button id="bGo" class="pri">เริ่มนำทาง</button><button id="bSim">จำลองการขับ</button></div>
   </div>
   <div id="navbar" class="card" hidden>
@@ -188,6 +206,21 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.42)}
 .acts button{min-height:52px;border-radius:12px;background:var(--line);font-weight:600;text-align:left;padding:0 16px;display:flex;align-items:center;gap:12px}
 .acts button.pri{background:var(--blue);color:#fff}
 .acts svg{width:30px;height:30px;flex:none}
+.pl{list-style:none;margin:0;padding:0 18px 4px}
+.pl li{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.pl .pic{width:40px;height:40px;border-radius:50%;background:var(--line);display:grid;place-items:center;flex:none;color:var(--blue)}
+.pl .pic svg{width:22px;height:22px}
+.pl li.h .pic{background:var(--blue);color:#fff}
+.pl li>div{flex:1}
+.pl b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl small{color:var(--muted);font-size:14px}
+.pl button{min-height:44px;padding:0 12px;border-radius:10px;background:var(--blue);color:#fff;font-weight:600;flex:none}
+.pl button.sec{background:var(--line);color:var(--ink)}
+.pl button.more{background:none;color:var(--muted);font-size:24px;padding:0 4px;min-width:36px}
+.pfoot{padding:8px 18px 18px}
+.nmF{padding:4px 18px 20px;display:flex;flex-direction:column;gap:12px}
+.nmF input[type=text]{font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);-webkit-user-select:text;user-select:text}
+.chk{display:flex;align-items:center;gap:12px;min-height:44px}
 </style>
 <dialog id="dlgSet" class="sheet" aria-label="ตั้งค่า">
   <form method="dialog" class="sh-h"><h2>ตั้งค่า</h2><button class="x" aria-label="ปิด">×</button></form>
@@ -223,7 +256,7 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.42)}
   <div class="grp">
     <h3>จุดที่แก้ไขเอง</h3>
     <p class="note">แตะจุดบนแผนที่เพื่อซ่อนจุดที่ไม่มีแล้ว หรือแตะค้างตรงถนนเพื่อเพิ่มทางม้าลาย/สัญญาณไฟใหม่ จุดที่เพิ่มเองมีขอบสีเหลือง <span class="lg mine" style="display:inline-block;vertical-align:middle"></span> ตอนนี้เพิ่มไว้ <b id="mineN">0</b> จุด ซ่อนไว้ <b id="hideN">0</b> จุด (เก็บในเครื่องนี้เท่านั้น)</p>
-    <details class="bk"><summary>สำรองหรือย้ายข้อมูลไปเครื่องอื่น</summary>
+    <details class="bk"><summary>สำรองหรือย้ายข้อมูล (จุดที่แก้ไขและสถานที่ของฉัน) ไปเครื่องอื่น</summary>
       <textarea id="bkT" rows="4" aria-label="ข้อมูลสำรอง"></textarea>
       <button class="wbtn" id="bkCopy">คัดลอก</button><button class="wbtn" id="bkLoad">นำเข้าจากช่องนี้</button>
     </details>
@@ -241,14 +274,24 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.42)}
   <p class="note" style="margin:0 18px 4px">เรียงตามระยะทางเส้นตรงจากตำแหน่งปัจจุบัน</p>
   <ul class="fl" id="fl"></ul>
 </dialog>
-<dialog id="dlgPick" class="sheet" aria-label="จุดที่เลือก">
-  <form method="dialog" class="sh-h"><h2>จุดที่เลือก</h2><button class="x" aria-label="ปิด">×</button></form>
-  <div class="acts">
-    <button type="button" class="pri" data-a="go"><svg viewBox="0 0 48 48" fill="#fff"><path d="M24 3a14 14 0 0 0-14 14c0 10.5 14 28 14 28s14-17.5 14-28A14 14 0 0 0 24 3zm0 19.5a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11z"/></svg>นำทางไปที่นี่</button>
-    <button type="button" data-a="cross" id="pkCross"></button>
-    <button type="button" data-a="sig" id="pkSig"></button>
-  </div>
-  <p class="note" style="margin:8px 18px 18px">จุดที่เพิ่มเองจะใช้แจ้งเตือนเหมือนจุดอื่น และเก็บไว้ในเครื่องนี้</p>
+<dialog id="dlgAct" class="sheet" aria-labelledby="actT">
+  <form method="dialog" class="sh-h"><h2 id="actT"></h2><button class="x" aria-label="ปิด">×</button></form>
+  <div class="acts" id="actB"></div>
+  <p class="note" id="actN" style="margin:8px 18px 18px"></p>
+</dialog>
+<dialog id="dlgPlaces" class="sheet" aria-label="สถานที่ของฉัน">
+  <form method="dialog" class="sh-h"><h2>สถานที่ของฉัน</h2><button class="x" aria-label="ปิด">×</button></form>
+  <ul class="pl" id="plL"></ul>
+  <div class="pfoot"><button class="wbtn" id="bSaveHere">+ บันทึกตำแหน่งตอนนี้</button>
+  <p class="note">หรือแตะค้างบนแผนที่แล้วเลือก "บันทึกเป็นสถานที่" หรือค้นหาสถานที่แล้วกด "บันทึกปลายทาง"</p></div>
+</dialog>
+<dialog id="dlgName" class="sheet" aria-labelledby="nmT">
+  <form method="dialog" class="sh-h"><h2 id="nmT">บันทึกสถานที่</h2><button class="x" aria-label="ปิด">×</button></form>
+  <form class="nmF" id="nmF">
+    <input type="text" id="nmI" placeholder="ชื่อสถานที่ เช่น บ้าน ร้านกาแฟ" maxlength="60" aria-label="ชื่อสถานที่" enterkeyhint="done">
+    <label class="chk"><input type="checkbox" class="sw" id="nmH">ตั้งเป็นบ้าน</label>
+    <div class="btns"><button type="submit" class="pri">บันทึก</button></div>
+  </form>
 </dialog>
 
 <style>
@@ -267,7 +310,7 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.42)}
     <p>แผนที่นำทาง กรุงเทพฯ–สมุทรปราการ<br>เตือนสัญญาณไฟจราจร ทางม้าลาย และปั๊มน้ำมันข้างหน้า</p>
     <button id="bStart">เริ่มใช้งาน</button>
     <p class="fine">เปิดเสียงมือถือไว้ และวางเครื่องบนที่ยึด ไม่ควรแตะหน้าจอขณะรถวิ่ง<br>แตะค้างบนแผนที่เพื่อเลือกปลายทางหรือเพิ่มจุดเอง</p>
-    <p class="fine" id="ver">รุ่น 3 · แผนที่หมุนตามทิศรถ · เตือนทีละจุด</p>
+    <p class="fine" id="ver">รุ่น 4 · บันทึกบ้านและสถานที่ · เพิ่มจุดแวะได้</p>
   </div>
 </div>
 
@@ -312,8 +355,21 @@ const TI={st:'<path d="M24 4 38 20h-9v24H19V20h-9z"/>',tr:'<path d="M12 44V25a10
  rb:'<path d="M24 3 34 14h-7v6h-6v-6h-7z"/><circle cx="24" cy="31" r="9" fill="none" stroke="#fff" stroke-width="5"/>'};
 const IC={snd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
  mute:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m17 9 5 6M22 9l-5 6"/></svg>'};
-$('#pkCross').innerHTML=signSvg('cross')+'เพิ่มทางม้าลายตรงนี้';
-$('#pkSig').innerHTML=signSvg('sig')+'เพิ่มสัญญาณไฟจราจรตรงนี้';
+const ICON={home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
+ star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
+ via:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>',
+ gps:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>',
+ pin:`<svg viewBox="0 0 48 48" fill="currentColor"><path d="${PIN}"/></svg>`,
+ edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
+ del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>',
+ search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>'};
+const closeAll=()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+/* แผ่นเมนูตัวเลือก ใช้ร่วมกันหลายที่ */
+let actFns=[];
+function actions(title,list,note){$('#actT').textContent=title;actFns=list.map(x=>x.fn);
+ $('#actB').innerHTML=list.map((x,i)=>`<button type="button" data-i="${i}" class="${x.cls||''}">${x.icon||''}${esc(x.label)}</button>`).join('');
+ $('#actN').textContent=note||'';$('#actN').hidden=!note;const d=$('#dlgAct');if(!d.open)d.showModal()}
+$('#actB').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const fn=actFns[+b.dataset.i];$('#dlgAct').close();if(fn)fn()});
 
 /* ---------- ข้อความสถานะ / toast ---------- */
 const chips={},PRI=['err','net','out','gps','sim','load'];
@@ -542,52 +598,77 @@ function tickLoop(){
 }
 
 /* ---------- เส้นทางและการนำทาง ---------- */
-let dest=null,route=null,nav=false,destM=null,lastRR=0,rr=false,reqN=0;
+let dest=null,vias=[],viaDone=0,route=null,nav=false,destM=null,lastRR=0,rr=false,reqN=0,wantHome=false;
+const viaMk=[];
 const destEl=document.createElement('div');
 destEl.innerHTML=`<svg viewBox="0 0 48 48" width="42" height="42" style="display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))"><path d="${PIN}" fill="#E0362A" stroke="#fff" stroke-width="2"/></svg>`;
-async function getRoute(from,to,hd){
+async function getRoute(pts,hd){
  const bases=['https://router.project-osrm.org','https://routing.openstreetmap.de/routed-car'],tries=[];
  if(S.avoid)bases.forEach(b=>tries.push([b,'&exclude=motorway']));bases.forEach(b=>tries.push([b,'']));
- const path=`/route/v1/driving/${from.lo.toFixed(6)},${from.la.toFixed(6)};${to.lo.toFixed(6)},${to.la.toFixed(6)}?overview=full&geometries=geojson&steps=true`+(hd!=null?`&bearings=${Math.round(hd)},60;`:'');
+ const path=`/route/v1/driving/${pts.map(p=>p.lo.toFixed(6)+','+p.la.toFixed(6)).join(';')}?overview=full&geometries=geojson&steps=true`+(hd!=null?`&bearings=${Math.round(hd)},60${';'.repeat(pts.length-1)}`:'');
  for(const [b,ex] of tries){try{const r=await fetchT(b+path+ex,{},15000);if(!r.ok)continue;const j=await r.json();if(j.code!=='Ok'||!j.routes||!j.routes.length)continue;
   if(S.avoid&&!ex)toast('เลี่ยงทางด่วนไม่ได้ในครั้งนี้ จึงแสดงเส้นทางปกติ');return j.routes[0]}catch(e){}}
  throw new Error('route');
 }
-function setRoute(r){
+function setRoute(r,rest){
  const c=r.geometry.coordinates.map(([lo,la])=>[la,lo]),cum=[0];
  for(let i=1;i<c.length;i++)cum.push(cum[i-1]+dist(c[i-1][0],c[i-1][1],c[i][0],c[i][1]));
  const steps=[];let k=0;
- for(const s of r.legs[0].steps){const [lo,la]=s.maneuver.location;let bi=k,bd=1e12;
+ r.legs.forEach((leg,L)=>{for(const s of leg.steps){const [lo,la]=s.maneuver.location;let bi=k,bd=1e12;
   for(let i=k;i<c.length;i++){const d=dist(la,lo,c[i][0],c[i][1]);if(d<bd){bd=d;bi=i}if(d<1)break}
-  k=bi;steps.push({type:s.maneuver.type,mod:s.maneuver.modifier||'',exit:s.maneuver.exit,name:s.name||s.ref||'',idx:bi,said:0})}
- route={c,cum,steps,len:cum[cum.length-1]||1,dur:r.duration,seg:0,prog:0,off:0,ns:1,geo:r.geometry};
+  k=bi;const st={type:s.maneuver.type,mod:s.maneuver.modifier||'',exit:s.maneuver.exit,name:s.name||s.ref||'',idx:bi,said:0};
+  if(st.type==='arrive'&&L<r.legs.length-1){const v=rest[L];st.via=v&&v.name?' '+v.name:'ที่ '+(viaDone+L+1)}
+  steps.push(st)}});
+ route={c,cum,steps,len:cum[cum.length-1]||1,dur:r.duration,seg:0,prog:0,off:0,ns:1,geo:r.geometry,viaBase:viaDone};
 }
 function drawRoute(fit){
  if(!mapReady||!route)return;
  map.getSource('route').setData({type:'Feature',properties:{},geometry:route.geo});
  if(fit){follow=false;setMeBtn();let w=180,s=90,e=-180,n=-90;for(const [la,lo] of route.c){if(lo<w)w=lo;if(lo>e)e=lo;if(la<s)s=la;if(la>n)n=la}
   map.jumpTo({pitch:0,padding:{top:0,bottom:0,left:0,right:0}});
-  map.fitBounds([[w,s],[e,n]],{padding:{top:110,bottom:260,left:40,right:90},maxZoom:17,bearing:0,duration:600})}
+  map.fitBounds([[w,s],[e,n]],{padding:{top:110,bottom:Math.min(360,170+$('#card').offsetHeight),left:40,right:80},maxZoom:17,bearing:0,duration:600})}
 }
-async function setDest(la,lo,name){
+function drawStops(){viaMk.forEach(m=>m.remove());viaMk.length=0;
+ vias.forEach((v,i)=>{const el=document.createElement('div');el.className='vmk'+(i<viaDone?' done':'');el.textContent=i+1;viaMk.push(new maplibregl.Marker({element:el}).setLngLat([v.lo,v.la]).addTo(map))});
+ if(dest&&!nav)renderCard()}
+function renderCard(){
+ $('#cName').textContent=dest.name;const vl=$('#vList');vl.hidden=!vias.length;
+ vl.innerHTML=vias.map((v,i)=>`<li class="${i<viaDone?'done':''}"><span class="vn">${i+1}</span><span>แวะ ${esc(v.name||'จุดที่เลือกบนแผนที่')}</span><button type="button" class="x sm" data-i="${i}" aria-label="ลบจุดแวะที่ ${i+1}">×</button></li>`).join('');
+}
+async function plan(fit){
+ if(!dest)return false;const my=++reqN;
+ if(!nav){$('#card').hidden=false;renderCard();$('#cInfo').textContent='กำลังหาเส้นทาง…';$('#bGo').disabled=$('#bSim').disabled=true}
+ let from=pos&&(nav||inArea(pos.la,pos.lo))?pos:null;
+ if(!from){const c=map.getCenter();from={la:c.lat,lo:c.lng};toast('ยังไม่มีตำแหน่ง GPS ในพื้นที่ จึงใช้จุดกลางแผนที่เป็นจุดเริ่มต้น')}
+ const rest=vias.slice(viaDone);
+ try{const r=await getRoute([from,...rest,dest],nav&&pos&&pos.spd>3?pos.hd:null);if(my!==reqN)return false;setRoute(r,rest);drawRoute(fit&&!nav);
+  if(!nav){$('#cInfo').innerHTML=`<span class="k">${esc(fmtD(route.len))}</span>ประมาณ ${esc(mins(route.dur))} เมื่อถนนโล่ง`+(vias.length?` · แวะ ${vias.length} จุด`:'');$('#bGo').disabled=$('#bSim').disabled=false}
+  return true}
+ catch(e){if(my===reqN){if(nav)toast('หาเส้นทางใหม่ไม่สำเร็จ จะลองอีกครั้ง');else $('#cInfo').textContent='หาเส้นทางไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่'}return false}
+}
+function setDest(la,lo,name){
  if(nav)stopNav(true);
- const my=++reqN;dest={la,lo,name};hideRes();$('#q').blur();
+ vias=[];viaDone=0;dest={la,lo,name};drawStops();hideRes();$('#q').blur();if(popup)popup.remove();
  if(destM)destM.setLngLat([lo,la]);else destM=new maplibregl.Marker({element:destEl,anchor:'bottom'}).setLngLat([lo,la]).addTo(map);
  if(name!=='จุดที่เลือกบนแผนที่')addRecent(dest);
- $('#cName').textContent=name;$('#cInfo').textContent='กำลังหาเส้นทาง…';$('#card').hidden=false;$('#bGo').disabled=$('#bSim').disabled=true;
- let from=pos&&inArea(pos.la,pos.lo)?pos:null;
- if(!from){const c=map.getCenter();from={la:c.lat,lo:c.lng};toast('ยังไม่มีตำแหน่ง GPS ในพื้นที่ จึงใช้จุดกลางแผนที่เป็นจุดเริ่มต้น')}
- try{const r=await getRoute(from,dest,null);if(my!==reqN)return;setRoute(r);drawRoute(true);
-  $('#cInfo').innerHTML=`<span class="k">${esc(fmtD(route.len))}</span>ประมาณ ${esc(mins(route.dur))} เมื่อถนนโล่ง`;$('#bGo').disabled=$('#bSim').disabled=false}
- catch(e){if(my===reqN)$('#cInfo').textContent='หาเส้นทางไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่'}
+ plan(true);
 }
-function clearRoute(){reqN++;route=null;dest=null;if(mapReady)map.getSource('route').setData(EMPTY);if(destM){destM.remove();destM=null}$('#card').hidden=true}
+function addVia(la,lo,name){
+ if(!dest){setDest(la,lo,name||'จุดที่เลือกบนแผนที่');return}
+ if(vias.length>=8){toast('เพิ่มจุดแวะได้สูงสุด 8 จุด');return}
+ hideRes();$('#q').blur();if(popup)popup.remove();
+ vias.push({la,lo,name:name||''});drawStops();toast(`เพิ่มจุดแวะที่ ${vias.length} แล้ว`);
+ if(nav){lastRR=Date.now();plan(false)}else plan(true);
+}
+function removeVia(i){if(i<0||i>=vias.length)return;vias.splice(i,1);if(i<viaDone)viaDone--;drawStops();plan(!nav)}
+$('#vList').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)removeVia(+b.dataset.i)});
+function clearRoute(){reqN++;route=null;dest=null;vias=[];viaDone=0;drawStops();if(mapReady)map.getSource('route').setData(EMPTY);if(destM){destM.remove();destM=null}$('#card').hidden=true}
 const MOD={'left':'เลี้ยวซ้าย','right':'เลี้ยวขวา','slight left':'เบี่ยงซ้าย','slight right':'เบี่ยงขวา','sharp left':'เลี้ยวซ้ายหักศอก','sharp right':'เลี้ยวขวาหักศอก','straight':'ตรงไป','uturn':'กลับรถ'};
 const silent=s=>['new name','continue','notification','use lane','depart'].includes(s.type)&&!/^(left|right|sharp|uturn)/.test(s.mod);
 function instr(s){
  const side=/left/.test(s.mod)?'ซ้าย':/right/.test(s.mod)?'ขวา':'';let t;
  switch(s.type){
-  case 'arrive':return'ถึงที่หมาย'+(side?' ทาง'+side:'');
+  case 'arrive':return s.via?'ถึงจุดแวะ'+s.via:'ถึงที่หมาย'+(side?' ทาง'+side:'');
   case 'depart':t='ออกเดินทาง';break;
   case 'merge':t=side?'ชิด'+side+'เพื่อรวมเลน':'รวมเลน';break;
   case 'on ramp':t='ขึ้นทางลาด'+(side?'ด้าน'+side:'');break;
@@ -625,8 +706,7 @@ function stopNav(keep){nav=false;stopSim();$('#turn').hidden=true;$('#navbar').h
 function arrive(){speak({pri:0,text:'ถึงที่หมายแล้ว'});toast('ถึงที่หมายแล้ว');stopNav()}
 async function reroute(){
  if(rr||Date.now()-lastRR<12000)return;rr=true;lastRR=Date.now();speak({pri:0,text:'ออกนอกเส้นทาง กำลังหาเส้นทางใหม่'});
- try{const x=await getRoute(pos,dest,pos.spd>3?pos.hd:null);if(nav){setRoute(x);drawRoute(false)}}catch(e){toast('หาเส้นทางใหม่ไม่สำเร็จ จะลองอีกครั้ง')}
- rr=false;
+ await plan(false);rr=false;
 }
 function navTick(){
  if(!nav||!route||!pos)return;
@@ -636,13 +716,15 @@ function navTick(){
  if(b.d>Math.max(40,pos.acc*1.5)){if(++r.off>=3&&!sim)reroute()}
  else{r.off=0;r.seg=b.i;r.prog=Math.max(r.prog,r.cum[b.i]+b.t*(r.cum[b.i+1]-r.cum[b.i]))}
  const left=Math.max(0,r.len-r.prog);
- if(left<30||dist(pos.la,pos.lo,dest.la,dest.lo)<25){arrive();return}
- while(r.ns<r.steps.length-1){const s=r.steps[r.ns];if(silent(s)||r.cum[s.idx]<r.prog-3)r.ns++;else break}
+ let vp=0;for(const st of r.steps)if(st.via&&r.cum[st.idx]<r.prog+30)vp++;
+ if(r.viaBase+vp>viaDone){viaDone=r.viaBase+vp;drawStops()}
+ if(left<30||(viaDone>=vias.length&&dist(pos.la,pos.lo,dest.la,dest.lo)<25)){arrive();return}
+ while(r.ns<r.steps.length-1){const s=r.steps[r.ns];if(silent(s)||r.cum[s.idx]<r.prog-3||(s.via&&(s.said&2)&&r.cum[s.idx]<r.prog+30))r.ns++;else break}
  const s=r.steps[r.ns];if(!s)return;const dS=Math.max(0,r.cum[s.idx]-r.prog);
  $('#tIc').innerHTML=turnSvg(s);$('#tD').textContent=fmtD(dS);$('#tTx').textContent=instr(s);
  const far=pos.spd>15?700:350,nr=Math.max(45,pos.spd*5);
  if(!(s.said&1)&&dS<=far&&dS>nr+60){s.said|=1;speak({pri:0,text:`อีก ${sayD(dS)} ${instr(s)}`})}
- if(!(s.said&2)&&dS<=nr&&s.type!=='arrive'){s.said|=3;speak({pri:0,text:instr(s)})}
+ if(!(s.said&2)&&dS<=nr&&!(s.type==='arrive'&&!s.via)){s.said|=3;speak({pri:0,text:instr(s)})}
  const sec=r.dur*left/r.len,eta=new Date(Date.now()+sec*1000);
  $('#nLeft').textContent=fmtD(left);$('#nTime').textContent=mins(sec);$('#nEta').textContent=eta.getHours()+':'+String(eta.getMinutes()).padStart(2,'0')+' น.';
 }
@@ -662,8 +744,13 @@ function stopSim(){if(sim){clearInterval(sim);sim=null;simRoute=null;chip('sim')
 const R=$('#res');let items=[];
 function hideRes(){R.hidden=true}
 function addRecent(d){const rc=LS.get('pk.recent',[]).filter(x=>dist(x.la,x.lo,d.la,d.lo)>30);rc.unshift({la:d.la,lo:d.lo,name:d.name});LS.set('pk.recent',rc.slice(0,6))}
-function showRecent(){const rc=LS.get('pk.recent',[]);items=rc;R.hidden=false;
- R.innerHTML=rc.length?'<h4>ปลายทางล่าสุด</h4>'+rc.map((x,i)=>`<button type="button" data-i="${i}"><b>${esc(x.name)}</b></button>`).join(''):'<h4>พิมพ์ชื่อสถานที่แล้วกดค้นหา หรือแตะค้างบนแผนที่เพื่อเลือกปลายทาง</h4>'}
+function showRecent(){const mine=[...PL.filter(p=>p.home),...PL.filter(p=>!p.home)],rc=LS.get('pk.recent',[]);items=[...mine,...rc];R.hidden=false;let h='';
+ if(mine.length)h+='<h4>สถานที่ของฉัน</h4>'+mine.map((x,i)=>`<button type="button" data-i="${i}"><b>${x.home&&x.name!=='บ้าน'?'บ้าน · ':''}${esc(x.name)}</b></button>`).join('');
+ if(rc.length)h+='<h4>ปลายทางล่าสุด</h4>'+rc.map((x,j)=>`<button type="button" data-i="${mine.length+j}"><b>${esc(x.name)}</b></button>`).join('');
+ R.innerHTML=h||'<h4>พิมพ์ชื่อสถานที่แล้วกดค้นหา หรือแตะค้างบนแผนที่เพื่อเลือกปลายทาง</h4>'}
+function choose(it){if(!dest){setDest(it.la,it.lo,it.name);return}hideRes();$('#q').blur();
+ actions(it.name,[{label:'นำทางไปที่นี่ (เริ่มทริปใหม่)',icon:ICON.pin,cls:'pri',fn:()=>setDest(it.la,it.lo,it.name)},
+  {label:'เพิ่มเป็นจุดแวะ',icon:ICON.via,fn:()=>addVia(it.la,it.lo,it.name)},{label:'บันทึกเป็นสถานที่',icon:ICON.star,fn:()=>openName({la:it.la,lo:it.lo,name:it.name})}])}
 $('#sf').addEventListener('submit',async e=>{
  e.preventDefault();const q=$('#q').value.trim();if(!q)return;R.hidden=false;R.innerHTML='<h4>กำลังค้นหา…</h4>';items=[];
  try{const u=`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&countrycodes=th&accept-language=th&bounded=1&viewbox=${AREA.w},${AREA.n},${AREA.e},${AREA.s}&q=${encodeURIComponent(q)}`;
@@ -673,24 +760,74 @@ $('#sf').addEventListener('submit',async e=>{
   R.innerHTML='<h4>ผลการค้นหา</h4>'+j.map((x,i)=>`<button type="button" data-i="${i}"><b>${esc(items[i].name)}</b><small>${esc(x.display_name)}</small></button>`).join('')}
  catch(err){R.innerHTML='<h4>ค้นหาไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่</h4>'}
 });
-R.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const it=items[+b.dataset.i];if(it)setDest(it.la,it.lo,it.name)});
+R.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const it=items[+b.dataset.i];if(it)choose(it)});
 $('#q').addEventListener('focus',()=>{if(!$('#q').value.trim())showRecent()});
 $('#q').addEventListener('input',()=>{if(!$('#q').value.trim())showRecent()});
 
 /* ---------- แตะจุด / แตะค้างบนแผนที่ ---------- */
 let lpT=null,lpX=0,lpY=0,lastPick=0,pickLL=null;const mc=map.getCanvasContainer();
 function pick(ll){if(Date.now()-lastPick<1500)return;lastPick=Date.now();
- if(!inArea(ll.lat,ll.lng)){toast('เลือกได้เฉพาะในพื้นที่ กทม.–สมุทรปราการ');return}vib(30);pickLL=ll;if(popup)popup.remove();$('#dlgPick').showModal()}
+ if(!inArea(ll.lat,ll.lng)){toast('เลือกได้เฉพาะในพื้นที่ กทม.–สมุทรปราการ');return}vib(30);pickLL=ll;if(popup)popup.remove();
+ const la=ll.lat,lo=ll.lng,L=[{label:'นำทางไปที่นี่',icon:ICON.pin,cls:'pri',fn:()=>setDest(la,lo,'จุดที่เลือกบนแผนที่')}];
+ if(dest)L.push({label:'เพิ่มเป็นจุดแวะ',icon:ICON.via,fn:()=>addVia(la,lo,'')});
+ L.push({label:wantHome?'บันทึกเป็นบ้าน':'บันทึกเป็นสถานที่',icon:wantHome?ICON.home:ICON.star,fn:()=>{openName({la,lo,name:wantHome?'บ้าน':'',home:wantHome});wantHome=false}},
+  {label:'เพิ่มทางม้าลายตรงนี้',icon:signSvg('cross'),fn:()=>addMine('cross',la,lo)},{label:'เพิ่มสัญญาณไฟจราจรตรงนี้',icon:signSvg('sig'),fn:()=>addMine('sig',la,lo)});
+ actions('จุดที่เลือก',L,'สถานที่และจุดที่เพิ่มเองจะเก็บไว้ในเครื่องนี้')}
 mc.addEventListener('touchstart',e=>{clearTimeout(lpT);if(e.touches.length!==1)return;lpX=e.touches[0].clientX;lpY=e.touches[0].clientY;
  lpT=setTimeout(()=>{const r=mc.getBoundingClientRect();pick(map.unproject([lpX-r.left,lpY-r.top]))},650)},{passive:true});
 mc.addEventListener('touchmove',e=>{const t=e.touches[0];if(!t||Math.hypot(t.clientX-lpX,t.clientY-lpY)>10)clearTimeout(lpT)},{passive:true});
 ['touchend','touchcancel'].forEach(v=>mc.addEventListener(v,()=>clearTimeout(lpT),{passive:true}));
 map.on('contextmenu',e=>pick(e.lngLat));
-$('#dlgPick').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b||!pickLL)return;const a=b.dataset.a,ll=pickLL;$('#dlgPick').close();
- if(a==='go')setDest(ll.lat,ll.lng,'จุดที่เลือกบนแผนที่');else addMine(a,ll.lat,ll.lng)});
 map.on('click',e=>{hideRes();$('#q').blur();if(!mapReady)return;
  const fs=map.queryRenderedFeatures([[e.point.x-14,e.point.y-14],[e.point.x+14,e.point.y+14]],{layers:['fuel','sig','cross']});
  if(fs.length){const p=POI.get(fs[0].properties.id);if(p)poiPop(p)}});
+
+/* ---------- สถานที่ของฉัน (บ้าน + สถานที่อิสระ) ---------- */
+let PL=LS.get('pk.places',[]);const plMk=[];
+const savePL=()=>LS.set('pk.places',PL);
+function mkBtn(d,t,fn,cls){const x=document.createElement('button');x.type='button';x.textContent=t;if(cls)x.className=cls;x.onclick=()=>{if(popup)popup.remove();fn()};d.append(x)}
+function drawPlaces(){plMk.forEach(m=>m.remove());plMk.length=0;
+ for(const p of PL){const el=document.createElement('div');el.className='plm'+(p.home?' home':'');el.innerHTML=p.home?ICON.home:ICON.star;el.title=p.name;
+  el.addEventListener('click',e=>{e.stopPropagation();placePop(p)});plMk.push(new maplibregl.Marker({element:el}).setLngLat([p.lo,p.la]).addTo(map))}}
+function placePop(p){const d=document.createElement('div');d.className='pop';const b=document.createElement('b');b.textContent=p.name;d.append(b);
+ mkBtn(d,'นำทางไปที่นี่',()=>setDest(p.la,p.lo,p.name));if(dest)mkBtn(d,'เพิ่มเป็นจุดแวะ',()=>addVia(p.la,p.lo,p.name),'sec');
+ if(popup)popup.remove();popup=new maplibregl.Popup({closeButton:false,offset:20,maxWidth:'280px'}).setLngLat([p.lo,p.la]).setDOMContent(d).addTo(map)}
+function renderPlaces(){
+ const f=refPt(),home=PL.find(p=>p.home),oth=PL.filter(p=>!p.home);
+ const row=p=>`<li class="${p.home?'h':''}"><span class="pic">${p.home?ICON.home:ICON.star}</span><div><b>${esc(p.name)}</b><small>${esc(fmtD(dist(f.la,f.lo,p.la,p.lo)))}</small></div><button type="button" data-a="go" data-id="${esc(p.id)}">นำทาง</button>${dest?`<button type="button" class="sec" data-a="via" data-id="${esc(p.id)}">แวะ</button>`:''}<button type="button" class="more" data-a="more" data-id="${esc(p.id)}" aria-label="แก้ไข ${esc(p.name)}">⋯</button></li>`;
+ $('#plL').innerHTML=(home?row(home):`<li class="h"><span class="pic">${ICON.home}</span><div><b>ยังไม่ได้ตั้งตำแหน่งบ้าน</b><small>ตั้งไว้แล้วกดนำทางกลับบ้านได้ทันที</small></div><button type="button" class="sec" data-a="sethome">ตั้งบ้าน</button></li>`)+oth.map(row).join('');
+}
+function setHomeFlow(){const L=[];
+ if(pos&&inArea(pos.la,pos.lo))L.push({label:'ใช้ตำแหน่งที่ฉันอยู่ตอนนี้',icon:ICON.gps,cls:'pri',fn:()=>openName({la:pos.la,lo:pos.lo,name:'บ้าน',home:true})});
+ L.push({label:'เลือกจุดบนแผนที่',icon:ICON.pin,fn:()=>{closeAll();wantHome=true;toast('แตะค้างตรงบ้านบนแผนที่ แล้วเลือก "บันทึกเป็นบ้าน"')}});
+ if(!nav)L.push({label:'ค้นหาที่อยู่',icon:ICON.search,fn:()=>{closeAll();wantHome=true;$('#q').focus();toast('พิมพ์ที่อยู่ เลือกผลค้นหา แล้วกด "บันทึกปลายทาง"')}});
+ actions('ตั้งตำแหน่งบ้าน',L)}
+$('#bPlaces').onclick=()=>{renderPlaces();$('#dlgPlaces').showModal()};
+$('#plL').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a==='sethome'){setHomeFlow();return}
+ const p=PL.find(x=>x.id===b.dataset.id);if(!p)return;
+ if(a==='go'){$('#dlgPlaces').close();setDest(p.la,p.lo,p.name)}
+ else if(a==='via'){$('#dlgPlaces').close();addVia(p.la,p.lo,p.name)}
+ else{const L=[{label:'เปลี่ยนชื่อ',icon:ICON.edit,fn:()=>openName({...p})}];
+  if(!p.home)L.push({label:'ตั้งเป็นบ้าน',icon:ICON.home,fn:()=>{PL.forEach(x=>{x.home=x.id===p.id});savePL();drawPlaces();renderPlaces();toast(`ตั้ง "${p.name}" เป็นบ้านแล้ว`)}});
+  L.push({label:'ลบสถานที่นี้',icon:ICON.del,fn:()=>{PL=PL.filter(x=>x.id!==p.id);savePL();drawPlaces();renderPlaces();toast('ลบแล้ว')}});
+  actions(p.name,L)}});
+$('#bSaveHere').onclick=()=>{if(!pos){toast('ยังไม่มีสัญญาณ GPS');return}openName({la:pos.la,lo:pos.lo,name:''})};
+let nmCtx=null;
+function openName(o){nmCtx=o;$('#nmT').textContent=o.id?'แก้ไขสถานที่':'บันทึกสถานที่';$('#nmI').value=o.name||'';$('#nmH').checked=!!o.home;$('#dlgName').showModal();setTimeout(()=>$('#nmI').focus(),60)}
+$('#nmF').addEventListener('submit',e=>{e.preventDefault();const o=nmCtx;if(!o)return;
+ const home=$('#nmH').checked,name=$('#nmI').value.trim()||(home?'บ้าน':'สถานที่ของฉัน');
+ if(home)PL.forEach(p=>{p.home=false});
+ if(o.id){const p=PL.find(x=>x.id===o.id);if(p){p.name=name;p.home=home}}
+ else PL.push({id:'p'+Date.now().toString(36),name,la:+o.la.toFixed(6),lo:+o.lo.toFixed(6),home});
+ savePL();drawPlaces();if($('#dlgPlaces').open)renderPlaces();$('#dlgName').close();nmCtx=null;toast(`บันทึก "${name}" แล้ว`)});
+$('#bSave').onclick=()=>{if(!dest)return;openName({la:dest.la,lo:dest.lo,name:wantHome?'บ้าน':(dest.name==='จุดที่เลือกบนแผนที่'?'':dest.name),home:wantHome});wantHome=false};
+$('#bVia').onclick=()=>{const L=[];
+ if(PL.length)L.push({label:'เลือกจากสถานที่ของฉัน',icon:ICON.star,fn:()=>{renderPlaces();$('#dlgPlaces').showModal()}});
+ L.push({label:'ค้นหาชื่อสถานที่',icon:ICON.search,fn:()=>{$('#q').value='';$('#q').focus()}},
+  {label:'เลือกจุดบนแผนที่',icon:ICON.pin,fn:()=>toast('แตะค้างตรงจุดที่จะแวะ แล้วเลือก "เพิ่มเป็นจุดแวะ"')});
+ actions('เพิ่มจุดแวะ',L,'จุดแวะจะเรียงตามลำดับที่เพิ่ม ก่อนถึงปลายทาง')};
+drawPlaces();
 
 /* ---------- ปั๊มใกล้ฉัน ---------- */
 const CMP=['เหนือ','ตะวันออกเฉียงเหนือ','ตะวันออก','ตะวันออกเฉียงใต้','ใต้','ตะวันตกเฉียงใต้','ตะวันตก','ตะวันตกเฉียงเหนือ'];let fItems=[];
@@ -718,11 +855,11 @@ function apply(){
 for(const k of ['sig','sigD','cross','crossD','fuel','fuelD','voice','tick','tickD','headUp','avoid','night','pois']){
  const el=$('#s_'+k);if(el.type==='checkbox')el.checked=!!S[k];else el.value=String(S[k]);
  el.addEventListener('change',()=>{S[k]=el.type==='checkbox'?el.checked:+el.value;saveS();apply();
-  if(k==='avoid'&&dest&&!nav)setDest(dest.la,dest.lo,dest.name);if(k==='headUp'&&follow)recenter(true)});
+  if(k==='avoid'&&dest&&!nav)plan(true);if(k==='headUp'&&follow)recenter(true)});
 }
 function renderVoice(){const el=$('#vSt');if(!('speechSynthesis' in window)){el.textContent='เบราว์เซอร์นี้พูดไม่ได้ จะมีเฉพาะเสียงบี๊บ';return}pickVoice();
  el.textContent=thVoice?'เสียงภาษาไทยพร้อมใช้: '+thVoice.name:'ยังไม่พบเสียงภาษาไทยในเครื่อง ถ้ากดทดสอบแล้วไม่มีเสียงพูด ให้เพิ่มภาษาไทยในการตั้งค่า "ข้อความเป็นเสียงพูด (Text-to-Speech)" ของมือถือ'}
-const bkData=()=>JSON.stringify({mine:MINE,hide:[...HID]});
+const bkData=()=>JSON.stringify({mine:MINE,hide:[...HID],places:PL});
 $('#bSet').onclick=()=>{renderVoice();$('#cacheN').textContent=[...POI.values()].filter(p=>!p.mine).length.toLocaleString('th-TH');
  $('#mineN').textContent=MINE.length;$('#hideN').textContent=HID.size;$('#bkT').value=bkData();$('#dlgSet').showModal()};
 $('#bTest').onclick=()=>{ac();beep('sig',true);let i=0;const tk=()=>{chirp('cross');if(++i<8)setTimeout(tk,Math.max(150,600-i*70))};setTimeout(tk,600);
@@ -731,7 +868,10 @@ $('#bkCopy').onclick=async()=>{try{await navigator.clipboard.writeText(bkData())
 $('#bkLoad').onclick=()=>{try{const d=JSON.parse($('#bkT').value);let a=0;
   for(const m of d.mine||[]){if(!m||!/^u/.test(m.id)||!HZ[m.t]||typeof m.la!=='number'||typeof m.lo!=='number'||MINE.some(x=>x.id===m.id))continue;MINE.push({id:String(m.id),t:m.t,la:m.la,lo:m.lo});a++}
   for(const id of d.hide||[])if(typeof id==='string')HID.add(id);
-  saveEdits();loadMine();syncPois();$('#mineN').textContent=MINE.length;$('#hideN').textContent=HID.size;toast(`นำเข้าแล้ว เพิ่ม ${a} จุด`)}catch(e){toast('ข้อมูลในช่องไม่ถูกต้อง')}};
+  let np=0;const hasHome=PL.some(p=>p.home);
+  for(const q of d.places||[]){if(!q||typeof q.name!=='string'||typeof q.la!=='number'||typeof q.lo!=='number'||PL.some(x=>x.id===q.id))continue;
+   PL.push({id:String(q.id||'p'+Date.now().toString(36)+np),name:q.name.slice(0,60),la:q.la,lo:q.lo,home:!!q.home&&!hasHome&&!PL.some(p=>p.home)});np++}
+  saveEdits();savePL();loadMine();syncPois();drawPlaces();$('#mineN').textContent=MINE.length;$('#hideN').textContent=HID.size;toast(`นำเข้าแล้ว เพิ่ม ${a} จุด และ ${np} สถานที่`)}catch(e){toast('ข้อมูลในช่องไม่ถูกต้อง')}};
 $('#bClear').onclick=()=>{try{Object.keys(localStorage).filter(x=>x.startsWith('pk.c:')).forEach(x=>localStorage.removeItem(x))}catch(e){}
  POI.clear();IDX.clear();loaded.clear();alerted.clear();hz=fz=null;loadMine();syncPois();updWarn();$('#cacheN').textContent='0';
  const f=refPt();ensure(cellsIn(f.la-.015,f.lo-.015,f.la+.015,f.lo+.015));toast('กำลังโหลดข้อมูลล่าสุดจาก OpenStreetMap')};
